@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CleanFix-X — Free, Unlimited Browser File &amp; Utility Suite</title>
+  <link rel="icon" type="image/svg+xml" href="./logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <!-- 100% browser-only libraries: files never leave the user's device -->
+  <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js" defer></script>
+  <script src="https://unpkg.com/pdfjs-dist@3.11.174/build/pdf.min.js" defer></script>
+  <script src="https://unpkg.com/jszip@3.10.1/dist/jszip.min.js" defer></script>
+  <script src="https://unpkg.com/qrcode-generator@1.4.4/qrcode.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js" defer></script>
+  <!-- Animation libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <div class="bg-canvas" aria-hidden="true">
+    <div class="bg-grid"></div>
+    <div class="aurora aurora-violet"></div>
+    <div class="aurora aurora-cyan"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <svg class="ambient-graphic" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none">
+      <g class="ambient-system ambient-system-top">
+        <ellipse cx="1180" cy="170" rx="300" ry="116" stroke="#8b5cf6" stroke-opacity=".35" stroke-dasharray="3 12"/>
+        <ellipse cx="1180" cy="170" rx="212" ry="295" stroke="#22d3ee" stroke-opacity=".22" stroke-dasharray="2 16"/>
+        <path d="M860 170h94l40-46h72m-22 250h95l42-46h74" stroke="#a78bfa" stroke-opacity=".22"/>
+        <circle class="ambient-node node-a" cx="954" cy="170" r="4" fill="#c4b5fd"/>
+        <circle class="ambient-node node-b" cx="1066" cy="124" r="4" fill="#67e8f9"/>
+        <circle class="ambient-node node-c" cx="1160" cy="420" r="4" fill="#34d399"/>
+      </g>
+      <g class="ambient-system ambient-system-bottom">
+        <ellipse cx="210" cy="730" rx="200" ry="85" stroke="#22d3ee" stroke-opacity=".16" stroke-dasharray="2 13"/>
+        <path d="M0 730h96l36-38h94m24 100h85l34-36h100" stroke="#8b5cf6" stroke-opacity=".18"/>
+        <circle class="ambient-node node-d" cx="96" cy="730" r="3" fill="#67e8f9"/>
+        <circle class="ambient-node node-e" cx="350" cy="792" r="3" fill="#c4b5fd"/>
+      </g>
+    </svg>
+  </div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <img src="./logo.svg" alt="" width="38" height="38" />
+        </div>
+        <div>
+          <span class="brand-name">CleanFix-X</span>
+          <span class="brand-tag">100% Free • Unlimited • Local Browser Engine</span>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" id="quick-search-trigger" class="search-trigger" title="Jump to any tool (Ctrl+K)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span>Jump to tool...</span>
+          <kbd>Ctrl K</kbd>
+        </button>
+        <div class="privacy-pill" title="Your files never touch any server">
+          <span class="pulse-dot"></span>
+          <span>Zero Uploads</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-layout">
+    <section class="hero">
+      <div class="hero-intro">
+        <div class="hero-copy">
+          <div class="hero-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span>Browser-Based File Tools • Private by Design</span>
+          </div>
+          <h1>Fix files in seconds. <span class="gradient-text">Zero popups. Pure speed.</span></h1>
+          <p class="hero-sub">
+            Your everyday toolkit for images, PDFs, QR codes, video, audio, and text — free, fast, and processed right in your browser.
+          </p>
+          <div class="hero-capabilities" aria-label="Tool categories">
+            <span><i class="capability-spark capability-purple"></i>Image &amp; PDF</span>
+            <span><i class="capability-spark capability-cyan"></i>QR &amp; Design</span>
+            <span><i class="capability-spark capability-green"></i>Audio &amp; Video</span>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <svg viewBox="0 0 280 220" fill="none">
+            <defs>
+              <radialGradient id="hero-glow"><stop stop-color="#8b5cf6" stop-opacity=".55"/><stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/></radialGradient>
+              <linearGradient id="hero-card" x1="52" y1="43" x2="221" y2="176"><stop stop-color="#282047"/><stop offset="1" stop-color="#121827"/></linearGradient>
+            </defs>
+            <circle class="hero-glow" cx="141" cy="111" r="95" fill="url(#hero-glow)"/>
+            <ellipse class="hero-orbit hero-orbit-a" cx="140" cy="110" rx="112" ry="48" stroke="#a78bfa" stroke-opacity=".35" stroke-width="1.5"/>
+            <ellipse class="hero-orbit hero-orbit-b" cx="140" cy="110" rx="77" ry="103" stroke="#22d3ee" stroke-opacity=".3" stroke-width="1.5"/>
+            <g class="hero-center-card">
+              <rect x="70" y="46" width="140" height="128" rx="20" fill="url(#hero-card)" stroke="#ffffff" stroke-opacity=".18"/>
+              <path d="M119 73h30l20 20v56H111V81a8 8 0 0 1 8-8Z" fill="#171b2b" stroke="#a78bfa" stroke-width="2"/>
+              <path d="M149 74v20h19M123 111h35M123 122h35M123 133h24" stroke="#c4b5fd" stroke-width="3" stroke-linecap="round"/>
+              <path d="m193 111-8 8 8 8m10-16 8 8-8 8" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+            <g class="hero-float hero-float-a"><rect x="20" y="82" width="38" height="38" rx="12" fill="#21183a" stroke="#a78bfa" stroke-opacity=".6"/><path d="M30 92h12l6 6v14H28V94a2 2 0 0 1 2-2Z" stroke="#c4b5fd" stroke-width="1.7"/><path d="M42 92v7h6" stroke="#c4b5fd" stroke-width="1.7"/></g>
+            <g class="hero-float hero-float-b"><rect x="222" y="47" width="38" height="38" rx="12" fill="#102b37" stroke="#22d3ee" stroke-opacity=".65"/><path d="M231 56h8v8h-8zm12 0h8v8h-8zm-12 12h8v8h-8zm12 0h8v8h-8z" fill="#67e8f9"/></g>
+            <g class="hero-float hero-float-c"><circle cx="221" cy="165" r="18" fill="#123329" stroke="#34d399" stroke-opacity=".7"/><path d="m213 165 5 5 10-11" stroke="#6ee7b7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>
+            <circle class="hero-spark hero-spark-a" cx="47" cy="38" r="3" fill="#22d3ee"/>
+            <circle class="hero-spark hero-spark-b" cx="248" cy="119" r="2.5" fill="#c4b5fd"/>
+            <circle class="hero-spark hero-spark-c" cx="82" cy="194" r="2" fill="#34d399"/>
+            <path class="hero-trace" d="M32 153h35m177-94h22m-33 113h30" stroke="#a78bfa" stroke-opacity=".55" stroke-dasharray="2 6" stroke-linecap="round"/>
+          </svg>
+          <span class="hero-art-caption"><i class="pulse-dot"></i> LOCAL ENGINE <b>ACTIVE</b></span>
+        </div>
+      </div>
+
+      <nav class="tool-tabs" role="tablist" aria-label="Tool Categories">
+        <button class="tab-btn active" data-tab="image" role="tab" aria-selected="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <span>Image Studio</span>
+        </button>
+        <button class="tab-btn" data-tab="pdf" role="tab" aria-selected="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+          <span>PDF Toolkit</span>
+        </button>
+        <button class="tab-btn" data-tab="media" role="tab" aria-selected="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+          <span>Video &amp; Audio</span>
+        </button>
+        <button class="tab-btn" data-tab="design" role="tab" aria-selected="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          <span>QR &amp; Design</span>
+        </button>
+        <button class="tab-btn" data-tab="text" role="tab" aria-selected="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+          <span>Text &amp; Dev</span>
+        </button>
+      </nav>
+    </section>
+
+    <div class="workspace-grid">
+      <div class="tool-stage">
+        <!-- ================= TAB 1: IMAGE STUDIO ================= -->
+        <section id="tab-image" class="panel active" role="tabpanel">
+          <div class="dropzone" id="img-dropzone">
+            <input type="file" id="img-input" accept="image/*" multiple hidden />
+            <div class="dz-icon-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            </div>
+            <h3>Drop 1 or multiple images here or <span class="link-text">browse</span></h3>
+            <p>Batch compress to exact KB, convert, crop, filter, watermark &amp; strip EXIF privacy data</p>
+          </div>
+
+          <div id="img-editor" class="editor hidden">
+            <div class="batch-banner">
+              <span id="img-count-label">1 image ready</span>
+              <button type="button" id="img-add-more-btn" class="mini-btn">+ Add more</button>
+            </div>
+
+            <div class="controls-grid">
+              <div class="control-group">
+                <label for="img-format">Output Format</label>
+                <select id="img-format">
+                  <option value="image/jpeg">JPG (Smallest / Forms)</option>
+                  <option value="image/webp">WebP (Modern Web)</option>
+                  <option value="image/png">PNG (Lossless / Transparent)</option>
+                </select>
+              </div>
+
+              <div class="control-group">
+                <label for="img-mode">Compression Mode</label>
+                <select id="img-mode">
+                  <option value="exact">Exact Target Size (KB)</option>
+                  <option value="quality">Manual Quality Slider</option>
+                </select>
+              </div>
+
+              <div class="control-group" id="exact-kb-group">
+                <label for="img-target-kb">Max Size (KB)</label>
+                <input type="number" id="img-target-kb" value="50" min="5" max="10000" />
+                <div class="presets">
+                  <button type="button" class="preset-chip" data-kb="20">20 KB</button>
+                  <button type="button" class="preset-chip" data-kb="50">50 KB</button>
+                  <button type="button" class="preset-chip" data-kb="100">100 KB</button>
+                  <button type="button" class="preset-chip" data-kb="200">200 KB</button>
+                </div>
+              </div>
+
+              <div class="control-group hidden" id="quality-group">
+                <label for="img-quality">Quality: <span id="img-quality-val">82%</span></label>
+                <input type="range" id="img-quality" min="10" max="100" value="82" />
+              </div>
+
+              <div class="control-group">
+                <label for="img-crop">Aspect Ratio Crop</label>
+                <select id="img-crop">
+                  <option value="original">Keep Original</option>
+                  <option value="1:1">1:1 (Square / DP)</option>
+                  <option value="16:9">16:9 (YouTube Thumbnail)</option>
+                  <option value="9:16">9:16 (Reels / Shorts)</option>
+                  <option value="3.5:4.5">3.5:4.5 (Passport Photo)</option>
+                </select>
+              </div>
+
+              <div class="control-group">
+                <label for="img-rotate">Rotate</label>
+                <select id="img-rotate">
+                  <option value="0">No Rotation</option>
+                  <option value="90">Rotate 90° Right</option>
+                  <option value="180">Rotate 180°</option>
+                  <option value="270">Rotate 90° Left</option>
+                </select>
+              </div>
+
+              <div class="control-group">
+                <label for="img-flip">Flip</label>
+                <select id="img-flip">
+                  <option value="none">None</option>
+                  <option value="h">Flip Horizontal</option>
+                  <option value="v">Flip Vertical</option>
+                </select>
+              </div>
+
+              <div class="control-group">
+                <label for="img-filter">Color Filter</label>
+                <select id="img-filter">
+                  <option value="none">Original</option>
+                  <option value="grayscale(100%)">Black &amp; White</option>
+                  <option value="contrast(1.2) saturate(1.25)">Vivid Pop</option>
+                  <option value="sepia(70%)">Vintage Warm</option>
+                  <option value="brightness(1.12) contrast(1.08)">Bright &amp; Clean</option>
+                </select>
+              </div>
+
+              <div class="control-group">
+                <label for="img-max-width">Max Width (px, optional)</label>
+                <input type="number" id="img-max-width" placeholder="Keep original" min="32" max="8000" />
+              </div>
+
+              <div class="control-group">
+                <label for="img-max-height">Max Height (px, optional)</label>
+                <input type="number" id="img-max-height" placeholder="Keep original" min="32" max="8000" />
+              </div>
+
+              <div class="control-group">
+                <label for="img-watermark">Text Watermark (optional)</label>
+                <input type="text" id="img-watermark" placeholder="e.g. @yourbrand" />
+              </div>
+            </div>
+
+            <div class="action-row">
+              <button type="button" id="img-process-btn" class="btn btn-primary">Process All Images</button>
+              <button type="button" id="img-zip-btn" class="btn btn-success hidden">Download All (.ZIP)</button>
+              <button type="button" id="img-reset-btn" class="btn btn-ghost">Clear</button>
+            </div>
+
+            <div id="img-progress" class="progress-wrap hidden">
+              <div class="progress-bar"><div id="img-progress-fill" class="progress-fill"></div></div>
+              <span id="img-progress-text">Processing...</span>
+            </div>
+
+            <div id="img-results-list" class="results-stack"></div>
+          </div>
+        </section>
+
+        <!-- ================= TAB 2: PDF TOOLKIT ================= -->
+        <section id="tab-pdf" class="panel" role="tabpanel">
+          <div class="sub-tabs">
+            <button type="button" class="sub-tab active" data-pdf-mode="merge">Merge PDFs</button>
+            <button type="button" class="sub-tab" data-pdf-mode="img2pdf">Images → PDF</button>
+            <button type="button" class="sub-tab" data-pdf-mode="pdf2img">PDF → Images</button>
+            <button type="button" class="sub-tab" data-pdf-mode="compress">Compress PDF</button>
+            <button type="button" class="sub-tab" data-pdf-mode="split">Extract Pages</button>
+            <button type="button" class="sub-tab" data-pdf-mode="rotatewm">Rotate &amp; Watermark</button>
+            <button type="button" class="sub-tab" data-pdf-mode="number">Page Numbers</button>
+            <button type="button" class="sub-tab" data-pdf-mode="metadata">Clear Metadata</button>
+            <button type="button" class="sub-tab" data-pdf-mode="text">PDF to Text</button>
+            <button type="button" class="sub-tab" data-pdf-mode="reorder">Reorder Pages</button>
+          </div>
+
+          <!-- Merge PDFs -->
+          <div id="pdf-merge-panel" class="pdf-subpanel active">
+            <div class="dropzone" id="pdf-merge-dropzone">
+              <input type="file" id="pdf-merge-input" accept="application/pdf" multiple hidden />
+              <div class="dz-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 3h5v5"/><path d="M8 3H3v5"/><path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3"/><path d="m15 9 6-6"/></svg></div>
+              <h3>Drop 2 or more PDFs here or <span class="link-text">browse</span></h3>
+              <p>Reorder with arrows before merging • Unlimited pages</p>
+            </div>
+            <ul id="pdf-merge-list" class="file-list"></ul>
+            <div class="action-row">
+              <button type="button" id="pdf-merge-btn" class="btn btn-primary" disabled>Merge &amp; Download PDF</button>
+              <button type="button" id="pdf-merge-clear" class="btn btn-ghost">Clear</button>
+            </div>
+          </div>
+
+          <!-- Images to PDF -->
+          <div id="pdf-img2pdf-panel" class="pdf-subpanel">
+            <div class="dropzone" id="img2pdf-dropzone">
+              <input type="file" id="img2pdf-input" accept="image/png,image/jpeg,image/webp" multiple hidden />
+              <div class="dz-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="m21 15-5-5L5 21"/></svg></div>
+              <h3>Drop images here to combine into 1 PDF</h3>
+              <p>Great for notes, assignments, and scanned IDs</p>
+            </div>
+            <ul id="img2pdf-list" class="file-list"></ul>
+            <div class="action-row">
+              <button type="button" id="img2pdf-btn" class="btn btn-primary" disabled>Create &amp; Download PDF</button>
+              <button type="button" id="img2pdf-clear" class="btn btn-ghost">Clear</button>
+            </div>
+          </div>
+
+          <!-- PDF to Images -->
+          <div id="pdf-pdf2img-panel" class="pdf-subpanel">
+            <div class="dropzone" id="pdf2img-dropzone">
+              <input type="file" id="pdf2img-input" accept="application/pdf" hidden />
+              <div class="dz-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></div>
+              <h3>Drop a PDF to turn every page into JPG/PNG</h3>
+              <p id="pdf2img-info">Download single pages or all pages as a ZIP</p>
+            </div>
+            <div class="controls-grid" style="margin-top: 14px;">
+              <div class="control-group">
+                <label for="pdf2img-format">Image Format</label>
+                <select id="pdf2img-format">
+                  <option value="image/jpeg">JPG</option>
+                  <option value="image/png">PNG</option>
+                </select>
+              </div>
+              <div class="control-group">
+                <label for="pdf2img-scale">Resolution</label>
+                <select id="pdf2img-scale">
+                  <option value="1.5">Standard (Fast)</option>
+                  <option value="2" selected>High Quality (2x)</option>
+                </select>
+              </div>
+            </div>
+            <div class="action-row">
+              <button type="button" id="pdf2img-btn" class="btn btn-primary" disabled>Convert Pages</button>
+              <button type="button" id="pdf2img-zip-btn" class="btn btn-success hidden">Download All (.ZIP)</button>
+            </div>
+            <div id="pdf2img-gallery" class="gallery-grid"></div>
+          </div>
+
+          <!-- Compress PDF -->
+          <div id="pdf-compress-panel" class="pdf-subpanel">
+            <div class="dropzone" id="pdf-comp-dropzone">
+              <input type="file" id="pdf-comp-input" accept="application/pdf" hidden />
+              <div class="dz-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v3"/><path d="M21 16v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3"/><line x1="12" y1="3" x2="12" y2="21"/></svg></div>
+              <h3>Drop a heavy PDF to shrink its file size</h3>
+              <p id="pdf-comp-info">Ideal for exam/college portals with strict KB/MB limits</p>
+            </div>
+            <div class="controls-grid" style="margin-top: 14px;">
+              <div class="control-group">
+                <label for="pdf-comp-level">Compression Strength</label>
+                <select id="pdf-comp-level">
+                  <option value="0.75">Balanced (Readable + Smaller)</option>
+                  <option value="0.5" selected>Strong (Small for Forms)</option>
+                  <option value="0.32">Extreme (Smallest Size)</option>
+                </select>
+              </div>
+            </div>
+            <div class="action-row">
+              <button type="button" id="pdf-comp-btn" class="btn btn-primary" disabled>Compress &amp; Download PDF</button>
+            </div>
+            <p id="pdf-comp-result" class="hint-text" style="margin-top: 10px;"></p>
+          </div>
+
+          <!-- Extract Pages -->
+          <div id="pdf-split-panel" class="pdf-subpanel">
+            <div class="dropzone" id="pdf-split-dropzone">
+              <input type="file" id="pdf-split-input" accept="application/pdf" hidden />
+              <div class="dz-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg></div>
+              <h3>Drop 1 PDF here to extract specific pages</h3>
+              <p id="pdf-split-info">Select a PDF to see total pages</p>
+            </div>
+            <div class="controls-grid" style="margin-top: 16px;">
+              <div class="control-group" style="grid-column: 1 / -1;">
+                <label for="pdf-split-pages">Pages to keep (example: <code>1-3, 5, 8</code>)</label>
+                <input type="text" id="pdf-split-pages" placeholder="1-3, 5" />
+              </div>
+            </div>
+            <div class="action-row">
+              <button type="button" id="pdf-split-btn" class="btn btn-primary" disabled>Extract &amp; Download</button>
+            </div>
+          </div>
+
+          <!-- Rotate & Watermark PDF -->
+          <div id="pdf-rotatewm-panel" class="pdf-subpanel">
+            <div class="dropzone" id="pdf-rw-dropzone">
+              <input type="file" id="pdf-rw-input" accept="application/pdf" hidden />
+              <div class="dz-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg></div>
+              <h3>Drop 1 PDF to rotate pages or add a watermark</h3>
+              <p id="pdf-rw-info">Select a PDF file</p>
+            </div>
+            <div class="controls-grid" style="margin-top: 14px;">
+              <div class="control-group">
+                <label for="pdf-rw-rot">Rotate All Pages</label>
+                <select id="pdf-rw-rot">
+                  <option value="0">Keep Orientation</option>
+                  <option value="90">90° Clockwise</option>
+                  <option value="180">180° Flip</option>
+                  <option value="270">90° Counter-Clockwise</option>
+                </select>
+              </div>
+              <div class="control-group">
+                <label for="pdf-rw-text">Diagonal Watermark Text (optional)</label>
+                <input type="text" id="pdf-rw-text" placeholder="e.g. CONFIDENTIAL or DRAFT" />
+              </div>
+            </div>
+            <div class="action-row">
+              <button type="button" id="pdf-rw-btn" class="btn btn-primary" disabled>Apply &amp; Download PDF</button>
+            </div>
+          </div>
+
+          <div id="pdf-number-panel" class="pdf-subpanel">
+            <div class="dropzone" id="pdf-number-dropzone">
+              <input type="file" id="pdf-number-input" accept="application/pdf" hidden />
+              <div class="dz-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 3h10v18H7z"/><path d="M10 8h4M10 12h4M10 16h4"/></svg></div>
+              <h3>Add page numbers to a PDF</h3>
+              <p id="pdf-number-info">Choose the starting number and placement, then download a numbered copy.</p>
+            </div>
+            <div class="controls-grid" style="margin-top: 14px;">
+              <div class="control-group"><label for="pdf-number-start">Starting number</label><input type="number" id="pdf-number-start" value="1" min="1" /></div>
+              <div class="control-group"><label for="pdf-number-position">Position</label><select id="pdf-number-position"><option value="bottom-center">Bottom center</option><option value="bottom-right">Bottom right</option><option value="top-right">Top right</option></select></div>
+            </div>
+            <div class="action-row"><button type="button" id="pdf-number-btn" class="btn btn-primary" disabled>Add Numbers &amp; Download</button></div>
+          </div>
+
+          <div id="pdf-metadata-panel" class="pdf-subpanel">
+            <div class="dropzone" id="pdf-meta-dropzone">
+              <input type="file" id="pdf-meta-input" accept="application/pdf" hidden />
+              <div class="dz-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v10"/><path d="m8 9 4 4 4-4"/><path d="M5 17v3h14v-3"/></svg></div>
+              <h3>Remove common personal metadata from a PDF</h3>
+              <p id="pdf-meta-info">Clears the document title, author, subject, keywords, creator, and producer fields.</p>
+            </div>
+            <div class="action-row"><button type="button" id="pdf-meta-btn" class="btn btn-primary" disabled>Clear Metadata &amp; Download</button></div>
+          </div>
+
+          <div id="pdf-text-panel" class="pdf-subpanel">
+            <div class="dropzone" id="pdf-text-dropzone">
+              <input type="file" id="pdf-text-input" accept="application/pdf" hidden />
+              <div class="dz-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16h16V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg></div>
+              <h3>Extract selectable text from a PDF</h3>
+              <p id="pdf-text-info">Scanned pages without selectable text require OCR and won't be transcribed.</p>
+            </div>
+            <div class="action-row"><button type="button" id="pdf-text-btn" class="btn btn-primary" disabled>Extract Text</button><button type="button" id="pdf-text-download" class="btn btn-success hidden">Download .TXT</button></div>
+            <textarea id="pdf-text-output" rows="10" placeholder="Extracted text will appear here..." readonly style="margin-top: 14px;"></textarea>
+          </div>
+
+          <div id="pdf-reorder-panel" class="pdf-subpanel">
+            <div class="dropzone" id="pdf-order-dropzone">
+              <input type="file" id="pdf-order-input" accept="application/pdf" hidden />
+              <div class="dz-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13"/><path d="m3 6 1 1 2-2m-3 7 1 1 2-2m-3 7 1 1 2-2"/></svg></div>
+              <h3>Reorder every page in a PDF</h3>
+              <p id="pdf-order-info">Choose a PDF to see its page count.</p>
+            </div>
+            <div class="control-group" style="margin-top: 14px;">
+              <label for="pdf-order-pages">New page order (comma-separated)</label>
+              <input type="text" id="pdf-order-pages" placeholder="3, 1, 2" />
+              <span class="hint-text">Enter each page number once. Example: 3, 1, 2.</span>
+            </div>
+            <div class="action-row"><button type="button" id="pdf-order-btn" class="btn btn-primary" disabled>Reorder &amp; Download</button></div>
+          </div>
+        </section>
+
+        <!-- ================= TAB 3: VIDEO & AUDIO ================= -->
+        <section id="tab-media" class="panel" role="tabpanel">
+          <div class="sub-tabs">
+            <button type="button" class="sub-tab active" data-media-mode="frame">Video Frame Grabber</button>
+            <button type="button" class="sub-tab" data-media-mode="audio">Audio Trimmer</button>
+            <button type="button" class="sub-tab" data-media-mode="mic">Voice Recorder</button>
+          </div>
+
+          <!-- Video Frame Grabber -->
+          <div id="media-frame-panel" class="media-subpanel active">
+            <div class="dropzone" id="vid-dropzone">
+              <input type="file" id="vid-input" accept="video/*" hidden />
+              <div class="dz-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></div>
+              <h3>Drop a video (MP4 / WebM / MOV) to grab HD frames</h3>
+              <p>Scrub to any moment, adjust playback speed, and capture a crisp PNG</p>
+            </div>
+            <div id="vid-editor" class="hidden" style="margin-top: 16px;">
+              <video id="vid-player" controls class="video-player"></video>
+              <div class="action-row">
+                <button type="button" id="vid-grab-btn" class="btn btn-primary">Capture Current Frame (PNG)</button>
+                <button type="button" id="vid-step-back" class="btn btn-ghost">-0.1s</button>
+                <button type="button" id="vid-step-fwd" class="btn btn-ghost">+0.1s</button>
+                <button type="button" id="vid-reset-btn" class="btn btn-ghost">Clear</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Audio Trimmer -->
+          <div id="media-audio-panel" class="media-subpanel">
+            <div class="dropzone" id="aud-dropzone">
+              <input type="file" id="aud-input" accept="audio/*" hidden />
+              <div class="dz-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
+              <h3>Drop an audio file (MP3 / WAV / M4A / OGG) to trim</h3>
+              <p>Cut ringtones, voice notes, or clips directly in your browser</p>
+            </div>
+            <div id="aud-editor" class="hidden" style="margin-top: 16px;">
+              <canvas id="aud-waveform" class="waveform-canvas" width="700" height="110"></canvas>
+              <audio id="aud-player" controls style="width: 100%; margin-top: 10px;"></audio>
+              <div class="controls-grid" style="margin-top: 14px;">
+                <div class="control-group">
+                  <label for="aud-start">Start Time (seconds)</label>
+                  <input type="number" id="aud-start" value="0" min="0" step="0.1" />
+                </div>
+                <div class="control-group">
+                  <label for="aud-end">End Time (seconds)</label>
+                  <input type="number" id="aud-end" value="10" min="0.1" step="0.1" />
+                </div>
+              </div>
+              <div class="action-row">
+                <button type="button" id="aud-trim-btn" class="btn btn-primary">Trim &amp; Download (.WAV)</button>
+                <button type="button" id="aud-reset-btn" class="btn btn-ghost">Clear</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Voice Recorder -->
+          <div id="media-mic-panel" class="media-subpanel">
+            <div class="mic-card">
+              <div class="mic-status">
+                <span id="mic-dot" class="mic-dot"></span>
+                <span id="mic-timer">00:00</span>
+              </div>
+              <p class="hero-sub" style="margin-bottom: 14px;">Record clean voice clips right from your microphone—no app install needed.</p>
+              <div class="action-row" style="justify-content: center; margin-top: 0;">
+                <button type="button" id="mic-start-btn" class="btn btn-primary">Start Recording</button>
+                <button type="button" id="mic-stop-btn" class="btn btn-ghost" disabled>Stop</button>
+              </div>
+              <div id="mic-result" class="hidden" style="margin-top: 18px;">
+                <audio id="mic-audio" controls style="width: 100%;"></audio>
+                <div class="action-row" style="justify-content: center;">
+                  <a id="mic-dl-btn" class="btn btn-success" download="cleanfix-voice.webm">Download Recording</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= TAB 4: QR & DESIGN STUDIO ================= -->
+        <section id="tab-design" class="panel" role="tabpanel">
+          <div class="sub-tabs">
+            <button type="button" class="sub-tab active" data-design-mode="qr">QR Studio</button>
+            <button type="button" class="sub-tab" data-design-mode="palette">Image Color Extractor</button>
+            <button type="button" class="sub-tab" data-design-mode="favicon">App Icon / Favicon Pack</button>
+            <button type="button" class="sub-tab" data-design-mode="reader">QR Reader</button>
+            <button type="button" class="sub-tab" data-design-mode="batch">Batch QR Codes</button>
+            <button type="button" class="sub-tab" data-design-mode="meme">Meme Maker</button>
+          </div>
+
+          <!-- QR Studio -->
+          <div id="design-qr-panel" class="design-subpanel active">
+            <div class="sub-tabs" style="margin-bottom: 14px;">
+              <button type="button" class="sub-tab active" data-qr-type="text">URL / Text</button>
+              <button type="button" class="sub-tab" data-qr-type="upi">UPI Payment</button>
+              <button type="button" class="sub-tab" data-qr-type="wifi">Wi-Fi</button>
+              <button type="button" class="sub-tab" data-qr-type="vcard">Contact Card</button>
+            </div>
+
+            <div class="qr-layout">
+              <div class="qr-controls">
+                <div id="qr-form-text">
+                  <div class="control-group">
+                    <label for="qr-text">Link or Any Text</label>
+                    <textarea id="qr-text" rows="3" placeholder="https://example.com"></textarea>
+                  </div>
+                </div>
+
+                <div id="qr-form-upi" class="hidden">
+                  <div class="controls-grid">
+                    <div class="control-group"><label for="upi-id">UPI ID</label><input type="text" id="upi-id" placeholder="yourname@okaxis" /></div>
+                    <div class="control-group"><label for="upi-name">Payee Name</label><input type="text" id="upi-name" placeholder="Shop or Your Name" /></div>
+                    <div class="control-group"><label for="upi-amount">Amount (₹, optional)</label><input type="number" id="upi-amount" placeholder="Any" min="1" /></div>
+                  </div>
+                </div>
+
+                <div id="qr-form-wifi" class="hidden">
+                  <div class="controls-grid">
+                    <div class="control-group"><label for="wifi-ssid">Wi-Fi Name (SSID)</label><input type="text" id="wifi-ssid" placeholder="MyHomeWiFi" /></div>
+                    <div class="control-group"><label for="wifi-pass">Password</label><input type="text" id="wifi-pass" placeholder="password123" /></div>
+                    <div class="control-group">
+                      <label for="wifi-sec">Security</label>
+                      <select id="wifi-sec"><option value="WPA">WPA / WPA2</option><option value="WEP">WEP</option><option value="nopass">Open</option></select>
+                    </div>
+                  </div>
+                </div>
+
+                <div id="qr-form-vcard" class="hidden">
+                  <div class="controls-grid">
+                    <div class="control-group"><label for="vc-name">Full Name</label><input type="text" id="vc-name" placeholder="Aarav Sharma" /></div>
+                    <div class="control-group"><label for="vc-phone">Phone</label><input type="text" id="vc-phone" placeholder="+91 9876543210" /></div>
+                    <div class="control-group"><label for="vc-email">Email</label><input type="text" id="vc-email" placeholder="hello@example.com" /></div>
+                  </div>
+                </div>
+
+                <div class="controls-grid">
+                  <div class="control-group"><label for="qr-fg">QR Color</label><input type="color" id="qr-fg" value="#111827" /></div>
+                  <div class="control-group"><label for="qr-bg">Background</label><input type="color" id="qr-bg" value="#ffffff" /></div>
+                  <div class="control-group">
+                    <label for="qr-size">PNG Size</label>
+                    <select id="qr-size"><option value="256">256 × 256</option><option value="512" selected>512 × 512</option><option value="1024">1024 × 1024</option></select>
+                  </div>
+                </div>
+                <p class="hint-text">100% static QR code — never expires, works forever, zero tracking.</p>
+              </div>
+
+              <div class="qr-preview-box">
+                <canvas id="qr-canvas" width="240" height="240"></canvas>
+                <div class="qr-dl-btns">
+                  <button type="button" id="qr-download-btn" class="btn btn-success">PNG</button>
+                  <button type="button" id="qr-svg-btn" class="btn btn-ghost">SVG</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Color Extractor -->
+          <div id="design-palette-panel" class="design-subpanel">
+            <div class="dropzone" id="pal-dropzone">
+              <input type="file" id="pal-input" accept="image/*" hidden />
+              <div class="dz-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg></div>
+              <h3>Drop any image to extract its exact color palette</h3>
+              <p>Click any swatch to copy its HEX code</p>
+            </div>
+            <div id="pal-output" class="palette-grid"></div>
+          </div>
+
+          <!-- App Icon / Favicon Pack -->
+          <div id="design-favicon-panel" class="design-subpanel">
+            <div class="dropzone" id="fav-dropzone">
+              <input type="file" id="fav-input" accept="image/*" hidden />
+              <div class="dz-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 12h8"/><path d="M12 8v8"/></svg></div>
+              <h3>Drop 1 square logo to generate a full Icon Pack (.ZIP)</h3>
+              <p>Creates 16×16, 32×32, 64×64, 180×180 (Apple Touch), and 512×512 PNGs</p>
+            </div>
+          </div>
+
+          <div id="design-reader-panel" class="design-subpanel">
+            <div class="dropzone" id="qr-read-dropzone">
+              <input type="file" id="qr-read-input" accept="image/*" hidden />
+              <div class="dz-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zm5 0h2m-7 5h3m2-2v4m2-2h1"/></svg></div>
+              <h3>Drop an image containing a QR code</h3>
+              <p>Decode a QR code from an image locally in your browser.</p>
+            </div>
+            <div id="qr-read-result" class="hidden" style="margin-top: 16px;">
+              <div class="control-group"><label for="qr-read-text">QR code contents</label><textarea id="qr-read-text" rows="4" readonly></textarea></div>
+              <div class="action-row"><button type="button" id="qr-read-copy" class="btn btn-primary">Copy Contents</button><button type="button" id="qr-read-clear" class="btn btn-ghost">Scan Another</button></div>
+            </div>
+          </div>
+
+          <div id="design-batch-panel" class="design-subpanel">
+            <div class="control-group">
+              <label for="qr-batch-input">One URL or text value per line (up to 100)</label>
+              <textarea id="qr-batch-input" rows="8" placeholder="https://example.com/page-1&#10;https://example.com/page-2"></textarea>
+            </div>
+            <div class="controls-grid" style="margin-top: 14px;">
+              <div class="control-group"><label for="qr-batch-fg">QR Color</label><input type="color" id="qr-batch-fg" value="#111827" /></div>
+              <div class="control-group"><label for="qr-batch-bg">Background</label><input type="color" id="qr-batch-bg" value="#ffffff" /></div>
+            </div>
+            <div class="action-row"><button type="button" id="qr-batch-btn" class="btn btn-primary">Generate QR ZIP</button></div>
+            <p class="hint-text">Each line becomes a separate PNG inside one ZIP file.</p>
+          </div>
+
+          <div id="design-meme-panel" class="design-subpanel">
+            <div class="dropzone" id="meme-dropzone">
+              <input type="file" id="meme-input" accept="image/*" hidden />
+              <div class="dz-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/><path d="M8 3h8"/></svg></div>
+              <h3>Drop an image to make a meme</h3>
+              <p>Add classic top and bottom captions, then save as a PNG.</p>
+            </div>
+            <div id="meme-editor" class="hidden" style="margin-top: 16px;">
+              <div class="controls-grid">
+                <div class="control-group"><label for="meme-top">Top caption</label><input type="text" id="meme-top" maxlength="80" placeholder="WHEN YOU FINALLY FINISH" /></div>
+                <div class="control-group"><label for="meme-bottom">Bottom caption</label><input type="text" id="meme-bottom" maxlength="80" placeholder="YOUR FIRST WEBSITE" /></div>
+                <div class="control-group"><label for="meme-color">Caption color</label><input type="color" id="meme-color" value="#ffffff" /></div>
+              </div>
+              <canvas id="meme-canvas" class="meme-canvas"></canvas>
+              <div class="action-row"><button type="button" id="meme-download" class="btn btn-primary">Download Meme PNG</button><button type="button" id="meme-clear" class="btn btn-ghost">Choose Another Image</button></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= TAB 5: TEXT & DEV ================= -->
+        <section id="tab-text" class="panel" role="tabpanel">
+          <div class="sub-tabs">
+            <button type="button" class="sub-tab active" data-text-mode="cleaner">Word Counter &amp; Cleaner</button>
+            <button type="button" class="sub-tab" data-text-mode="diff">Text Compare (Diff)</button>
+            <button type="button" class="sub-tab" data-text-mode="markdown">Markdown → HTML</button>
+            <button type="button" class="sub-tab" data-text-mode="password">Password Generator</button>
+            <button type="button" class="sub-tab" data-text-mode="json">JSON &amp; Base64</button>
+          </div>
+
+          <!-- Word Counter & Cleaner -->
+          <div id="text-cleaner-panel" class="text-subpanel active">
+            <div class="control-group">
+              <label for="text-input">Paste or type your text</label>
+              <textarea id="text-input" rows="6" placeholder="Paste anything here to count words, clean formatting, sort lines, or find & replace..."></textarea>
+            </div>
+            <div class="stats-bar">
+              <span>Words: <strong id="st-words">0</strong></span>
+              <span>Characters: <strong id="st-chars">0</strong></span>
+              <span>Lines: <strong id="st-lines">0</strong></span>
+              <span>Read time: <strong id="st-read">0s</strong></span>
+            </div>
+            <div class="controls-grid" style="margin-top: 12px;">
+              <div class="control-group"><input type="text" id="tx-find" placeholder="Find text..." /></div>
+              <div class="control-group"><input type="text" id="tx-replace" placeholder="Replace with..." /></div>
+              <div class="control-group"><button type="button" id="tx-replace-btn" class="btn btn-ghost">Replace All</button></div>
+            </div>
+            <div class="action-row">
+              <button type="button" class="btn btn-ghost" data-tx="upper">UPPERCASE</button>
+              <button type="button" class="btn btn-ghost" data-tx="lower">lowercase</button>
+              <button type="button" class="btn btn-ghost" data-tx="title">Title Case</button>
+              <button type="button" class="btn btn-ghost" data-tx="spaces">Fix Spaces</button>
+              <button type="button" class="btn btn-ghost" data-tx="lines">Remove Empty Lines</button>
+              <button type="button" class="btn btn-ghost" data-tx="dedupe">Remove Duplicate Lines</button>
+              <button type="button" class="btn btn-ghost" data-tx="sort">Sort A–Z</button>
+              <button type="button" class="btn btn-primary" id="text-copy-btn">Copy</button>
+            </div>
+          </div>
+
+          <!-- Diff Compare -->
+          <div id="text-diff-panel" class="text-subpanel">
+            <div class="controls-grid">
+              <div class="control-group">
+                <label for="diff-a">Original Text</label>
+                <textarea id="diff-a" rows="6" placeholder="Paste original text..."></textarea>
+              </div>
+              <div class="control-group">
+                <label for="diff-b">Changed Text</label>
+                <textarea id="diff-b" rows="6" placeholder="Paste modified text..."></textarea>
+              </div>
+            </div>
+            <div class="action-row">
+              <button type="button" id="diff-run-btn" class="btn btn-primary">Compare Lines</button>
+            </div>
+            <div id="diff-output" class="diff-box hidden"></div>
+          </div>
+
+          <!-- Markdown Preview -->
+          <div id="text-markdown-panel" class="text-subpanel">
+            <div class="controls-grid">
+              <div class="control-group">
+                <label for="md-input">Markdown</label>
+                <textarea id="md-input" rows="8" placeholder="# Heading&#10;&#10;Write **bold**, *italic*, or `code`..."></textarea>
+              </div>
+              <div class="control-group">
+                <label>Live Preview</label>
+                <div id="md-preview" class="md-preview-box"></div>
+              </div>
+            </div>
+            <div class="action-row">
+              <button type="button" id="md-copy-html-btn" class="btn btn-primary">Copy HTML</button>
+            </div>
+          </div>
+
+          <!-- Password Generator -->
+          <div id="text-password-panel" class="text-subpanel">
+            <div class="pw-display-row">
+              <input type="text" id="pw-output" readonly />
+              <button type="button" id="pw-copy-btn" class="btn btn-success">Copy</button>
+            </div>
+            <div class="controls-grid" style="margin-top: 14px;">
+              <div class="control-group">
+                <label for="pw-len">Length: <span id="pw-len-val">16</span></label>
+                <input type="range" id="pw-len" min="6" max="40" value="16" />
+              </div>
+              <div class="control-group pw-checks">
+                <label><input type="checkbox" id="pw-upper" checked /> Uppercase (A-Z)</label>
+                <label><input type="checkbox" id="pw-nums" checked /> Numbers (0-9)</label>
+                <label><input type="checkbox" id="pw-syms" checked /> Symbols (!@#$)</label>
+              </div>
+            </div>
+            <div class="action-row">
+              <button type="button" id="pw-gen-btn" class="btn btn-primary">Generate New Password</button>
+            </div>
+          </div>
+
+          <!-- JSON & Base64 -->
+          <div id="text-json-panel" class="text-subpanel">
+            <div class="control-group">
+              <label for="dev-input">Input (JSON, Plain Text, Base64, or URL)</label>
+              <textarea id="dev-input" rows="6" placeholder='{"hello": "world"} or any text...'></textarea>
+            </div>
+            <div class="action-row">
+              <button type="button" id="json-pretty-btn" class="btn btn-primary">Format JSON</button>
+              <button type="button" id="json-min-btn" class="btn btn-ghost">Minify JSON</button>
+              <button type="button" id="b64-enc-btn" class="btn btn-ghost">Base64 Encode</button>
+              <button type="button" id="b64-dec-btn" class="btn btn-ghost">Base64 Decode</button>
+              <button type="button" id="url-enc-btn" class="btn btn-ghost">URL Encode</button>
+              <button type="button" id="url-dec-btn" class="btn btn-ghost">URL Decode</button>
+              <button type="button" id="dev-copy-btn" class="btn btn-success">Copy</button>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+        <div class="ad-frame">
+          <div class="ad-frame-header">
+            <span class="ad-badge">SPONSORED</span>
+            <span class="ad-note">Clean Ad Slot</span>
+          </div>
+          <div class="ad-slot-inner">
+            <div class="ad-graphic">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+            </div>
+            <h4>Non-Intrusive Ad Card</h4>
+            <p>One clean, styled card keeps the browser toolbox free—with zero popups or fake download buttons.</p>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <h4>Local Session Stats</h4>
+          <div class="mini-stats">
+            <div><strong id="stat-files-fixed">0</strong><span>Files Processed</span></div>
+            <div><strong id="stat-mb-saved">0 KB</strong><span>Size Saved</span></div>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <h4>Why bookmark CleanFix</h4>
+          <ul class="clean-list">
+            <li><span class="chk"></span> Instant — runs locally in browser</li>
+            <li><span class="chk"></span> Private — files never leave device</li>
+            <li><span class="chk"></span> Unlimited — zero daily caps</li>
+            <li><span class="chk"></span> Clean — no deceptive buttons</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- COMMAND PALETTE MODAL (Ctrl+K) -->
+  <div id="cmd-modal" class="cmd-overlay hidden" role="dialog" aria-modal="true" aria-label="Quick Tool Search">
+    <div class="cmd-box">
+      <input type="text" id="cmd-input" placeholder="Type a tool name (e.g. compress, merge, qr, audio, diff)..." />
+      <ul id="cmd-list" class="cmd-list"></ul>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+</body>
+</html>
