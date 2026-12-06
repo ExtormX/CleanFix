@@ -103,9 +103,12 @@
     return new Promise((resolve) => canvas.toBlob(resolve, type, quality));
   }
 
-  function switchMainTab(tabName) {
+  function switchMainTab(tabName, onReady) {
     const prevTab = $('.tab-btn.active')?.dataset.tab;
-    if (prevTab === tabName) return;
+    if (prevTab === tabName) {
+      if (onReady) onReady();
+      return;
+    }
 
     $$('.tab-btn').forEach((b) => {
       const isActive = b.dataset.tab === tabName;
@@ -113,7 +116,6 @@
       b.setAttribute('aria-selected', String(isActive));
     });
     
-    const panels = $$('.panel');
     const targetPanel = $(`#tab-${tabName}`);
 
     if (window.gsap) {
@@ -128,19 +130,34 @@
             targetPanel.classList.add('active');
             gsap.fromTo(targetPanel, 
               { opacity: 0, y: 20 }, 
-              { opacity: 1, y: 0, duration: 0.4, ease: "back.out(1.2)" }
+              { opacity: 1, y: 0, duration: 0.4, ease: "back.out(1.2)", onComplete: onReady }
             );
           }
         });
       } else {
         targetPanel.classList.add('active');
+        if (onReady) onReady();
       }
     } else {
-      panels.forEach((p) => p.classList.toggle('active', p.id === `tab-${tabName}`));
+      $$('.panel').forEach((p) => p.classList.toggle('active', p.id === `tab-${tabName}`));
+      if (onReady) onReady();
     }
   }
 
   $$('.tab-btn').forEach((btn) => btn.addEventListener('click', () => switchMainTab(btn.dataset.tab)));
+  $$('[data-quick-jump]').forEach((btn) => btn.addEventListener('click', () => {
+    const target = document.getElementById(btn.dataset.target);
+    switchMainTab(btn.dataset.tab, () => {
+      const subtab = btn.dataset.subtab ? $(btn.dataset.subtab) : null;
+      if (subtab) subtab.click();
+      window.setTimeout(() => {
+        target.scrollIntoView({
+          behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+          block: 'start'
+        });
+      }, subtab ? 350 : 0);
+    });
+  }));
 
   // =========================================================
   // COMMAND PALETTE (Ctrl+K)

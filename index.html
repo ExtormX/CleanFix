@@ -3,7 +3,48 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CleanFix-X — Free, Unlimited Browser File &amp; Utility Suite</title>
+  <title>Free All-in-One Online Tools: Image &amp; PDF Compressor, QR &amp; Voice Recorder</title>
+  <meta name="description" content="Compress images to a target KB size, reduce PDF file sizes, generate QR codes, and record audio in your browser. Free, fast, and no file uploads required." />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Are my files uploaded when I use CleanFix-X?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Image and PDF tools process files in your browser on your device. Files are not uploaded to a CleanFix-X server."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need to sign up to use these tools?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. CleanFix-X is free to use and does not require an account or sign-up."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I compress an image to a target size?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The image compressor lets you set a maximum output size in KB. PDF compression offers balanced, strong, and extreme compression strengths."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I record audio in my browser?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Open Voice Recorder, allow microphone access when prompted, then start and stop your recording. Microphone access requires a secure connection such as HTTPS or localhost."
+          }
+        }
+      ]
+    }
+  </script>
   <link rel="icon" type="image/svg+xml" href="./logo.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -139,12 +180,22 @@
           <span>Text &amp; Dev</span>
         </button>
       </nav>
+
+      <nav class="quick-jump-nav" aria-label="Jump to a featured tool">
+        <span class="quick-jump-label">Popular tools</span>
+        <button type="button" class="quick-jump-btn" data-quick-jump data-tab="image" data-target="image-compressor">Image Compressor</button>
+        <button type="button" class="quick-jump-btn" data-quick-jump data-tab="pdf" data-subtab='[data-pdf-mode="compress"]' data-target="pdf-compressor">PDF Compressor</button>
+        <button type="button" class="quick-jump-btn" data-quick-jump data-tab="design" data-subtab='[data-design-mode="qr"]' data-target="qr-generator">QR Code Generator</button>
+        <button type="button" class="quick-jump-btn" data-quick-jump data-tab="media" data-subtab='[data-media-mode="mic"]' data-target="voice-recorder">Voice Recorder</button>
+      </nav>
     </section>
 
     <div class="workspace-grid">
       <div class="tool-stage">
         <!-- ================= TAB 1: IMAGE STUDIO ================= -->
         <section id="tab-image" class="panel active" role="tabpanel">
+          <h2 class="tool-section-heading" id="image-compressor">Free Online Image Compressor</h2>
+          <p class="tool-section-description">Compress JPG, PNG, and WebP images directly in your browser, with batch processing and a maximum output size you can set in KB. Convert, crop, filter, watermark, or strip EXIF metadata from images without uploading them.</p>
           <div class="dropzone" id="img-dropzone">
             <input type="file" id="img-input" accept="image/*" multiple hidden />
             <div class="dz-icon-wrap">
@@ -344,6 +395,8 @@
 
           <!-- Compress PDF -->
           <div id="pdf-compress-panel" class="pdf-subpanel">
+            <h2 class="tool-section-heading" id="pdf-compressor">Free Online PDF Compressor</h2>
+            <p class="tool-section-description">Reduce PDF file size in your browser with balanced, strong, or extreme compression settings. No file upload or account is required, and results can be downloaded directly to your device.</p>
             <div class="dropzone" id="pdf-comp-dropzone">
               <input type="file" id="pdf-comp-input" accept="application/pdf" hidden />
               <div class="dz-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v3"/><path d="M21 16v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3"/><line x1="12" y1="3" x2="12" y2="21"/></svg></div>
@@ -521,6 +574,8 @@
 
           <!-- Voice Recorder -->
           <div id="media-mic-panel" class="media-subpanel">
+            <h2 class="tool-section-heading" id="voice-recorder">Free Online Voice Recorder</h2>
+            <p class="tool-section-description">Record audio from your microphone right in your browser, then preview and download the recording. Microphone permission is required, and recording is available on HTTPS or localhost.</p>
             <div class="mic-card">
               <div class="mic-status">
                 <span id="mic-dot" class="mic-dot"></span>
@@ -554,6 +609,8 @@
 
           <!-- QR Studio -->
           <div id="design-qr-panel" class="design-subpanel active">
+            <h2 class="tool-section-heading" id="qr-generator">Free QR Code Generator</h2>
+            <p class="tool-section-description">Create downloadable QR codes for links, text, Wi-Fi, UPI payments, or contact details. Customize colors and generate the code locally in your browser without signing up.</p>
             <div class="sub-tabs" style="margin-bottom: 14px;">
               <button type="button" class="sub-tab active" data-qr-type="text">URL / Text</button>
               <button type="button" class="sub-tab" data-qr-type="upi">UPI Payment</button>
@@ -835,6 +892,23 @@
         </div>
       </aside>
     </div>
+
+    <section class="faq-section" aria-labelledby="faq-heading">
+      <details>
+        <summary id="faq-heading">How It Works &amp; FAQ</summary>
+        <div class="faq-content">
+          <p>CleanFix-X brings image and PDF compression, QR code generation, and browser-based audio recording together in one free online toolkit.</p>
+          <h3>Are my files uploaded?</h3>
+          <p>No. Image and PDF processing happens locally in your browser, so your files are not uploaded to a CleanFix-X server.</p>
+          <h3>Do I need to sign up?</h3>
+          <p>No sign-up or account is required to use the tools.</p>
+          <h3>Can I choose an image file size?</h3>
+          <p>Yes. Set a maximum output size in KB in the image compressor. PDF compression uses selectable compression strengths rather than an exact KB target.</p>
+          <h3>What do I need to record audio?</h3>
+          <p>Allow microphone access when your browser asks. For security, microphone recording requires HTTPS or localhost.</p>
+        </div>
+      </details>
+    </section>
   </main>
 
   <!-- COMMAND PALETTE MODAL (Ctrl+K) -->

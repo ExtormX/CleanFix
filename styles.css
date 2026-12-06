@@ -273,6 +273,23 @@ body {
 .tab-btn svg { filter: drop-shadow(0 0 0 transparent); transition: filter .25s, transform .25s; }
 .tab-btn.active svg { filter: drop-shadow(0 0 7px rgba(167,139,250,.55)); transform: scale(1.06); }
 
+.quick-jump-nav {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  margin: -8px 0 22px;
+}
+.quick-jump-label { color: var(--muted); font-size: .78rem; font-weight: 600; margin-right: 2px; }
+.quick-jump-btn {
+  padding: 7px 11px; border: 1px solid var(--border); border-radius: 999px;
+  background: rgba(255,255,255,.035); color: #dbe3f1; font-family: inherit;
+  font-size: .78rem; font-weight: 500;
+  cursor: pointer; transition: background .2s, border-color .2s, color .2s;
+}
+.quick-jump-btn:hover, .quick-jump-btn:focus-visible {
+  color: #fff; border-color: rgba(167,139,250,.55); background: rgba(124,58,237,.18);
+}
+.tool-section-heading { color: #fff; font-size: clamp(1.25rem, 2.4vw, 1.65rem); margin: 0 0 7px; scroll-margin-top: 24px; }
+.tool-section-description { color: var(--muted); max-width: 760px; font-size: .9rem; line-height: 1.65; margin: 0 0 18px; }
+
 /* Workspace */
 .workspace-grid { display: grid; grid-template-columns: 1fr 300px; gap: 24px; align-items: start; }
 @media (max-width: 920px) { .workspace-grid { grid-template-columns: 1fr; } }
@@ -285,6 +302,16 @@ body {
   transition: border-color .35s, box-shadow .35s;
 }
 .tool-stage:hover { border-color: rgba(167,139,250,.25); box-shadow: 0 28px 80px rgba(0,0,0,.42), 0 0 58px rgba(79,70,229,.1); }
+
+.faq-section { margin-top: 28px; }
+.faq-section details {
+  border: 1px solid rgba(167,139,250,.2); border-radius: var(--radius);
+  background: rgba(18,20,32,.72); padding: 18px 22px;
+}
+.faq-section summary { color: #fff; font-size: 1.05rem; font-weight: 700; cursor: pointer; }
+.faq-content { max-width: 850px; padding-top: 14px; color: var(--muted); line-height: 1.65; }
+.faq-content h3 { color: #e6eaf2; font-size: .92rem; margin: 16px 0 4px; }
+.faq-content p { margin: 0; }
 
 .panel, .pdf-subpanel, .media-subpanel, .design-subpanel, .text-subpanel { display: none; }
 .panel.active, .pdf-subpanel.active, .media-subpanel.active, .design-subpanel.active, .text-subpanel.active {
